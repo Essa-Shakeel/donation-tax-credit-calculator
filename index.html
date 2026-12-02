@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" style="--accent:#c2410c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Donation Tax Credit (Canada) · Free Open-Source Calculator</title>
+<meta name="description" content="What a charitable donation really costs you after federal and provincial credits.">
+<meta property="og:title" content="Donation Tax Credit (Canada)">
+<meta property="og:description" content="What a charitable donation really costs you after federal and provincial credits.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/donation-tax-credit-calculator/">
+<meta property="og:image" content="https://essa-shakeel.github.io/donation-tax-credit-calculator/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/donation-tax-credit-calculator/assets/og.png">
+<meta name="theme-color" content="#c2410c">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c2410c'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#64 · Canadian Tax & Accounts</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/donation-tax-credit-calculator">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Donation Tax Credit (Canada)</h1>
+    <p class="lead">What a charitable donation really costs you after federal and provincial credits.</p>
+  </section>
+
+  <div class="grid">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your numbers</h2>
+      <p class="muted">Figures as of 2026. Verify for the current year. Rates are in the calculator, and the top-bracket threshold can be edited.</p>
+      <div class="row">
+        <label class="field"><span>Donation</span><input type="number" name="donation" value="1250" min="0" step="any"><small>Total gifts this year</small></label>
+        <label class="field"><span>Your taxable income</span><input type="number" name="income" value="74300" min="0" step="any"><small>Line 26000</small></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Spouse taxable income</span><input type="number" name="spouseIncome" value="58900" min="0" step="any"><small>0 if none</small></label>
+        <label class="field"><span>Tax year</span><select name="year"><option value="2026" selected>2026</option><option value="2025">2025</option></select><small>Sets the lowest federal rate</small></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Province</span><select name="province"><option value="ON" selected>Ontario</option><option value="custom">Custom rates</option></select><small>Ontario preset</small></label>
+        <label class="field"><span>Top bracket threshold</span><input type="number" name="topThreshold" value="258482" min="0" step="any"><small>Federal, 2026</small></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Custom rate, first 200, %</span><input type="number" name="customLow" value="5.05" min="0" max="100" step="any"><small>Used only for Custom</small></label>
+        <label class="field"><span>Custom rate, above 200, %</span><input type="number" name="customHigh" value="11.16" min="0" max="100" step="any"><small>Used only for Custom</small></label>
+      </div>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <div id="table"></div>
+      <div class="chart short"><canvas id="chart" role="img" aria-label="Donut chart splitting the donation into federal credit, provincial credit and your net cost"></canvas></div>
+      <h3>Combining with your spouse</h3>
+      <p class="note" id="tip"></p>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>The federal credit gives 14% on the first 200 of donations in 2026 (14.5% in 2025). Donations above 200 get 29%. The part of the donation matched to taxable income above the top bracket threshold, 258,482 in 2026, gets 33% instead.</p>
+    <p>Ontario gives <code>5.05%</code> on the first 200 and <code>11.16%</code> above it. For a 1,000 gift at a low income, the federal credit is <code>200 x 14% + 800 x 29% = 260</code> and the Ontario credit is <code>200 x 5.05% + 800 x 11.16% = 99.38</code>, so the total is 359.38.</p>
+    <p>The net cost is the donation minus the total credit. The effective credit is the total credit divided by the donation.</p>
+    <p>Credits are calculated for each return. Giving everything on the higher-income return often gives a bigger credit than splitting, because more of the gift can reach the top rate. The tip compares the two.</p>
+    <p>Limits: this does not apply the 75% of net income cap, the Ontario surtax, or the rules for gifts of shares and other property. Figures are editable; verify them for the current year.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/donation-tax-credit-calculator">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

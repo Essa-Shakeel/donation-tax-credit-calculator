@@ -1,0 +1,14 @@
+{
+  "name": "donation-tax-credit-calculator",
+  "version": "1.0.0",
+  "description": "What a charitable donation really costs you after federal and provincial credits.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/donation-tax-credit-calculator/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}

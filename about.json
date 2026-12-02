@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Federal credit at the lowest rate on the first 200, then the higher rate above it",
+    "Top federal rate on the part of a gift matched to income above the top bracket threshold",
+    "Ontario preset, plus custom provincial rates",
+    "Net cost of a gift and the effective credit percentage",
+    "Compares one return claiming everything against splitting a gift with a spouse"
+  ],
+  "how": "Federal credit = `14% x min(gift, 200) + 29% x (gift above 200, less the top part) + 33% x top part`, where the top part is `min(gift above 200, income - 258,482)`. Provincial credit uses the same first-200 split at the provincial rates. Net cost is `gift - total credit`.",
+  "topics": ["donation-tax-credit", "charitable-giving", "tax-credits", "canada", "personal-finance"]
+}
